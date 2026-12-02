@@ -30,7 +30,7 @@ The code behind the story: [scripts/xoe_road_safety.py](scripts/xoe_road_safety.
 ## What you need
 
 - Python 3.12 and [uv](https://docs.astral.sh/uv/)
-- An Xplain Data ObjectAnalytics server on `localhost:8080` (Community Edition, free for up to 30 million records) to import the data and run the stories. The download and build steps need no server.
+- An Xplain Data ObjectAnalytics server on `localhost:8080` (Community Edition, free for up to 30 million records; [getting started](https://xplain-data.de/getting-started/)) to import the data and run the stories. The download and build steps need no server.
 - A free [Census API key](https://api.census.gov/data/key_signup.html) and a contact address for the BLS User-Agent, both in `.env` (copy `.env.example`; `.env` is git-ignored)
 - About 3.5 GB of disk for the raw downloads and 0.7 GB for the built tables
 
