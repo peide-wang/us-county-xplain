@@ -1,0 +1,192 @@
+# US County universe - MVP import (run from project root)
+objects:
+  - name: County
+    file: data/xplain/county.csv
+    role: root
+    primary_key: fips
+    dimension_names:
+      county_name: "County Name"
+      state: "State"
+      region: "Census Region"
+      division: "Census Division"
+      land_sqmi_x10: "Land Area (sq mi x10)"
+      lat_x10000: "Latitude (x10000)"
+      lon_x10000: "Longitude (x10000)"
+      rucc_2023: "Rural-Urban Continuum Code 2023"
+      metro: "Metro / Nonmetro"
+      pop_2020: "Population 2020"
+
+  - name: DisasterDeclaration
+    file: data/xplain/declaration.csv
+    role: child
+    parent: County
+    primary_key: disaster_number
+    foreign_keys: [fips]
+    dimension_names:
+      geo_basis: "Geography Basis"
+      decl_type: "Declaration Type"
+      incident_type: "Incident Type"
+      decl_date: "Declaration Date"
+      incident_begin: "Incident Begin"
+      incident_end: "Incident End"
+
+  - name: StormEvent
+    file: data/xplain/storm_event.csv
+    role: child
+    parent: County
+    primary_key: event_id
+    foreign_keys: [fips]
+    dimension_names:
+      geo_basis: "Geography Basis"
+      event_type: "Storm Event Type"
+      begin_date: "Storm Begin Date"
+      zone_county_count: "Counties in NWS Zone"
+      damage_property_usd: "Property Damage USD"
+      damage_crops_usd: "Crop Damage USD"
+
+  - name: StormFatality
+    file: data/xplain/storm_fatality.csv
+    role: child
+    parent: StormEvent
+    primary_key: fatality_id
+    foreign_keys: [fips, event_id]
+    dimension_names:
+      fatality_type: "Fatality Type"
+      location: "Fatality Location"
+
+  - name: ClimateMonth
+    file: data/xplain/climate_month.csv
+    role: child
+    parent: County
+    primary_key: year_month
+    foreign_keys: [fips]
+    dimension_names:
+      geo_basis: "Geography Basis"
+      temp_avg_f_x10: "Avg Temp F x10"
+      temp_max_f_x10: "Max Temp F x10"
+      temp_min_f_x10: "Min Temp F x10"
+      precip_in_x100: "Precipitation in x100"
+
+  - name: LaborMonth
+    file: data/xplain/labor_month.csv
+    role: child
+    parent: County
+    primary_key: year_month
+    foreign_keys: [fips]
+    dimension_names:
+      month_date: "Labor Month"
+      unemp_rate_x10: "Unemployment Rate (x10)"
+      unemployed: "Unemployed"
+      employed: "Employed"
+      labor_force: "Labor Force"
+
+  - name: DemographyYear
+    file: data/xplain/demography_year.csv
+    role: child
+    parent: County
+    primary_key: release_year
+    foreign_keys: [fips]
+    dimension_names:
+      period: "ACS 5-Year Period"
+      pop: "Population (ACS)"
+      median_hh_income: "Median Household Income"
+      median_hh_income_moe: "Median Household Income MOE"
+      per_capita_income: "Per Capita Income"
+      poverty_rate_x10: "Poverty Rate (x10)"
+      bachelors_plus_pct_x10: "Bachelors+ Share (x10)"
+      no_hs_diploma_pct_x10: "No HS Diploma Share (x10)"
+      uninsured_pct_x10: "Uninsured Share (x10)"
+      broadband_pct_x10: "Broadband Share (x10)"
+
+  - name: Crash
+    file: data/xplain/crash.csv
+    role: child
+    parent: County
+    primary_key: crash_id
+    foreign_keys: [fips]
+    dimension_names:
+      geo_basis: "Geography Basis"
+      year: "Crash Year"
+      crash_date: "Crash Date"
+      crash_hour: "Crash Hour"
+      crash_minute: "Crash Minute"
+      weekday: "Weekday"
+      fatals: "Fatalities in Crash"
+      vehicles_total: "Vehicles in Crash"
+      persons_total: "Persons in Crash"
+      pedestrians: "Pedestrians in Crash"
+      rural_urban: "Rural / Urban"
+      road_function: "Road Function"
+      manner_of_collision: "Manner of Collision"
+      first_harmful_event: "First Harmful Event"
+      light_condition: "Light Condition"
+      weather: "Weather"
+      work_zone: "Work Zone"
+      intersection_type: "Intersection Type"
+      relation_to_road: "Relation to Road"
+      lat_x10000: "Crash Latitude (x10000)"
+      lon_x10000: "Crash Longitude (x10000)"
+      ems_notified_min: "EMS Notified (min after crash)"
+      ems_arrival_min: "EMS Arrival (min after crash)"
+      ems_to_hospital_min: "EMS at Hospital (min after crash)"
+
+  - name: Vehicle
+    file: data/xplain/vehicle.csv
+    role: child
+    parent: Crash
+    primary_key: veh_no
+    foreign_keys: [fips, crash_id]
+    dimension_names:
+      vehicle_record: "Vehicle Record"
+      body_type: "Body Type"
+      model_year: "Model Year"
+      travel_speed_mph: "Travel Speed (mph)"
+      speed_limit_mph: "Speed Limit (mph)"
+      deaths_in_vehicle: "Deaths in Vehicle"
+      speeding_related: "Speeding Related"
+      hit_and_run: "Hit and Run"
+      rollover: "Rollover Status"
+      fire_explosion: "Fire / Explosion"
+
+  - name: Person
+    file: data/xplain/person.csv
+    role: child
+    parent: Vehicle
+    primary_key: per_no
+    foreign_keys: [fips, crash_id, veh_no]
+    dimension_names:
+      age: "Age"
+      sex: "Sex"
+      person_type: "Person Type"
+      injury_severity: "Injury Severity"
+      fatal: "Fatal"
+      seat_position: "Seat Position"
+      restraint_use: "Restraint Use"
+      bac_x1000: "BAC (x1000)"
+      drinking: "Drinking"
+      drugs: "Drugs"
+      ejection: "Ejection"
+      hours_to_death: "Hours to Death"
+
+  - name: Hospital
+    file: data/xplain/hospital.csv
+    role: child
+    parent: County
+    primary_key: hospital_id
+    foreign_keys: [fips]
+    dimension_names:
+      geo_basis: "Geography Basis"
+      ccn: "CMS Certification Number"
+      name: "Hospital Name"
+      city: "Hospital City"
+      zip: "Hospital ZIP"
+      subtype: "Hospital Subtype"
+      ownership: "Ownership"
+      beds: "Beds"
+      chow_count: "Ownership Changes"
+      certification_date: "Certification Date"
+      termination_date: "Termination Date"
+      status: "Hospital Status"
+      termination_reason: "Termination Reason"
+      termination_year: "Termination Year"
+      termination_class: "Termination Class"

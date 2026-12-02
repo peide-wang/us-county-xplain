@@ -1,0 +1,17 @@
+[project]
+name = "us-county-xplain"
+version = "0.1.0"
+description = "US county open data in one Xplain object tree: pipeline, stories and code"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.2.0",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pyogrio>=0.13.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "shapely>=2.2.0",
+    "xplain-import-pilot==0.2.1",
+]

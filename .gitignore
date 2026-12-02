@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+.env.*
+!.env.example
+
+# Downloaded sources and generated tables: rebuild with scripts/ (3.5 GB raw, 0.7 GB data)
+raw/
+data/
+
+# Import and dropped-record logs written by the scripts; staging tree for the public repository
+logs/
+publish/

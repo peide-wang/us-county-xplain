@@ -1,0 +1,305 @@
+{
+ "scope": {
+  "crashes": 358414,
+  "deaths": 389141,
+  "years": "2015-2024",
+  "counties": 3144,
+  "states": 51,
+  "population_2020": 331449281
+ },
+ "by_rucc": [
+  {
+   "code": 1,
+   "rate": 8.9,
+   "counties": 443,
+   "pop_m": 189.0
+  },
+  {
+   "code": 2,
+   "rate": 12.4,
+   "counties": 385,
+   "pop_m": 67.4
+  },
+  {
+   "code": 3,
+   "rate": 14.0,
+   "counties": 358,
+   "pop_m": 29.2
+  },
+  {
+   "code": 4,
+   "rate": 17.0,
+   "counties": 201,
+   "pop_m": 13.4
+  },
+  {
+   "code": 5,
+   "rate": 16.7,
+   "counties": 76,
+   "pop_m": 4.2
+  },
+  {
+   "code": 6,
+   "rate": 22.2,
+   "counties": 379,
+   "pop_m": 11.5
+  },
+  {
+   "code": 7,
+   "rate": 19.7,
+   "counties": 247,
+   "pop_m": 6.1
+  },
+  {
+   "code": 8,
+   "rate": 27.4,
+   "counties": 466,
+   "pop_m": 6.2
+  },
+  {
+   "code": 9,
+   "rate": 27.0,
+   "counties": 589,
+   "pop_m": 4.5
+  }
+ ],
+ "metro_vs_nonmetro": {
+  "metro": {
+   "rate": 10.3,
+   "deaths": 292810,
+   "pop_m": 285.6
+  },
+  "nonmetro": {
+   "rate": 21.0,
+   "deaths": 96331,
+   "pop_m": 45.8
+  },
+  "ratio": 2.05
+ },
+ "within_state": {
+  "states": 48,
+  "nonmetro_higher": 47,
+  "median_ratio": 1.84,
+  "ratios": {
+   "AK": 0.9,
+   "WV": 1.32,
+   "MS": 1.33,
+   "LA": 1.35,
+   "DE": 1.37,
+   "TN": 1.43,
+   "IN": 1.54,
+   "MI": 1.55,
+   "KY": 1.55,
+   "MA": 1.59,
+   "VT": 1.59,
+   "AR": 1.63,
+   "AL": 1.64,
+   "ME": 1.64,
+   "NH": 1.67,
+   "OH": 1.68,
+   "SC": 1.68,
+   "MO": 1.77,
+   "SD": 1.78,
+   "NC": 1.82,
+   "CT": 1.83,
+   "IA": 1.83,
+   "MT": 1.83,
+   "GA": 1.84,
+   "PA": 1.84,
+   "NM": 1.86,
+   "WI": 1.88,
+   "MD": 1.95,
+   "WY": 1.97,
+   "HI": 1.97,
+   "OK": 1.99,
+   "ID": 2.08,
+   "WA": 2.12,
+   "KS": 2.13,
+   "CO": 2.17,
+   "MN": 2.19,
+   "NY": 2.21,
+   "NE": 2.29,
+   "FL": 2.3,
+   "IL": 2.38,
+   "OR": 2.41,
+   "VA": 2.57,
+   "CA": 2.59,
+   "AZ": 2.74,
+   "TX": 2.76,
+   "NV": 2.8,
+   "ND": 2.99,
+   "UT": 3.66
+  }
+ },
+ "trend": [
+  {
+   "year": 2015,
+   "metro": 9.1,
+   "nonmetro": 20.5
+  },
+  {
+   "year": 2016,
+   "metro": 9.9,
+   "nonmetro": 21.1
+  },
+  {
+   "year": 2017,
+   "metro": 9.7,
+   "nonmetro": 21.0
+  },
+  {
+   "year": 2018,
+   "metro": 9.6,
+   "nonmetro": 20.2
+  },
+  {
+   "year": 2019,
+   "metro": 9.5,
+   "nonmetro": 20.4
+  },
+  {
+   "year": 2020,
+   "metro": 10.3,
+   "nonmetro": 20.8
+  },
+  {
+   "year": 2021,
+   "metro": 11.5,
+   "nonmetro": 22.5
+  },
+  {
+   "year": 2022,
+   "metro": 11.4,
+   "nonmetro": 22.0
+  },
+  {
+   "year": 2023,
+   "metro": 10.9,
+   "nonmetro": 21.5
+  },
+  {
+   "year": 2024,
+   "metro": 10.5,
+   "nonmetro": 20.3
+  }
+ ],
+ "regression": {
+  "counties": 2823,
+  "state_fe": {
+   "small_mid_nonmetro": 1.81,
+   "most_rural": 2.36
+  },
+  "state_fe_plus_controls": {
+   "small_mid_nonmetro": 1.26,
+   "most_rural": 1.46
+  }
+ },
+ "ems_arrival_min": {
+  "Rural": {
+   "crashes": 152516,
+   "with_time": 73144,
+   "coverage_pct": 48.0,
+   "median": 14.0,
+   "p90": 35.0,
+   "over30_pct": 13.2
+  },
+  "Urban": {
+   "crashes": 204387,
+   "with_time": 84599,
+   "coverage_pct": 41.0,
+   "median": 8.0,
+   "p90": 19.0,
+   "over30_pct": 3.9
+  }
+ },
+ "mechanisms": {
+  "metro": {
+   "pedestrian_cyclist_pct": 23.0,
+   "unrestrained_occupant_pct": 56.0,
+   "ejected_occupant_pct": 16.1,
+   "alcohol_involved_pct": 15.0,
+   "driver_bac_over_08_pct_of_tested": 33.1,
+   "speeding_related_vehicle_pct": 18.1,
+   "rollover_crash_pct": 5.8,
+   "single_vehicle_crash_pct": 54.0,
+   "dark_crash_pct": 52.0,
+   "died_within_1h_pct": 75.7,
+   "median_age_of_dead": 41.0
+  },
+  "nonmetro": {
+   "pedestrian_cyclist_pct": 8.8,
+   "unrestrained_occupant_pct": 58.4,
+   "ejected_occupant_pct": 23.5,
+   "alcohol_involved_pct": 15.3,
+   "driver_bac_over_08_pct_of_tested": 30.8,
+   "speeding_related_vehicle_pct": 18.0,
+   "rollover_crash_pct": 12.8,
+   "single_vehicle_crash_pct": 57.4,
+   "dark_crash_pct": 39.3,
+   "died_within_1h_pct": 79.7,
+   "median_age_of_dead": 44.0
+  }
+ },
+ "hospitals": {
+  "counties_without_active_hospital": 687,
+  "pop_without_m": 10.7,
+  "nonmetro_rate_with": 20.4,
+  "nonmetro_rate_without": 26.5,
+  "nonmetro_counties_without": 467,
+  "nonmetro_counties_with": 1491,
+  "closure_or_merger_terminations_2010_2025": 1236
+ },
+ "worst_counties": [
+  {
+   "county": "Jasper County, SC",
+   "rate": 61.8,
+   "pop": 28791,
+   "interstate_pct": 21.0
+  },
+  {
+   "county": "Colleton County, SC",
+   "rate": 55.7,
+   "pop": 38604,
+   "interstate_pct": 24.0
+  },
+  {
+   "county": "Fayette County, TX",
+   "rate": 55.2,
+   "pop": 24435,
+   "interstate_pct": 20.0
+  },
+  {
+   "county": "Fairfield County, SC",
+   "rate": 53.9,
+   "pop": 20948,
+   "interstate_pct": 19.0
+  },
+  {
+   "county": "Marshall County, MS",
+   "rate": 52.1,
+   "pop": 33752,
+   "interstate_pct": 19.0
+  },
+  {
+   "county": "Cibola County, NM",
+   "rate": 51.9,
+   "pop": 27172,
+   "interstate_pct": 59.0
+  }
+ ],
+ "interstate_pct_all": 12.5,
+ "nonmetro_states": {
+  "worst": {
+   "AZ": 38.7,
+   "FL": 33.6,
+   "TX": 31.9,
+   "SC": 31.4,
+   "NV": 28.3
+  },
+  "best": {
+   "AK": 8.8,
+   "NY": 10.8,
+   "VT": 11.5
+  }
+ }
+}

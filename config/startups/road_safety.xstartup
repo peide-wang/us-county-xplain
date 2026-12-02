@@ -1,0 +1,690 @@
+{
+    "tableFileName": "County.xtable",
+    "uncompress": false,
+    "objectName": "County",
+    "dataLoadMethod": "LOAD_VIA_MAPPED_BYTE_BUFFERS",
+    "sessionAttributes": {
+        "fips": {},
+        "fips_str": {
+            "autoAttribute": "fips_str"
+        },
+        "County Name": {
+            "autoAttribute": "County Name"
+        },
+        "State": {
+            "autoAttribute": "State"
+        },
+        "Census Region": {
+            "autoAttribute": "Census Region"
+        },
+        "Census Division": {
+            "autoAttribute": "Census Division"
+        },
+        "Land Area (sq mi x10)": {
+            "autoAttribute": "Land Area (sq mi x10)"
+        },
+        "Latitude (x10000)": {
+            "autoAttribute": "Latitude (x10000)"
+        },
+        "Longitude (x10000)": {
+            "autoAttribute": "Longitude (x10000)"
+        },
+        "Rural-Urban Continuum Code 2023": {
+            "autoAttribute": "Rural-Urban Continuum Code 2023"
+        },
+        "Metro / Nonmetro": {
+            "autoAttribute": "Metro / Nonmetro"
+        },
+        "Population 2020": {
+            "autoAttribute": "Population 2020"
+        }
+    },
+    "children": [
+        {
+            "tableFileName": "DemographyYear.xtable",
+            "uncompress": false,
+            "objectName": "DemographyYear",
+            "dataLoadMethod": "LOAD_VIA_MAPPED_BYTE_BUFFERS",
+            "sessionAttributes": {
+                "fips": {},
+                "release_year": {},
+                "ACS 5-Year Period": {
+                    "autoAttribute": "ACS 5-Year Period"
+                },
+                "Population (ACS)": {
+                    "autoAttribute": "Population (ACS)"
+                },
+                "median_age_x10": {
+                    "autoAttribute": "median_age_x10"
+                },
+                "Median Household Income": {
+                    "autoAttribute": "Median Household Income"
+                },
+                "Median Household Income MOE": {
+                    "autoAttribute": "Median Household Income MOE"
+                },
+                "Per Capita Income": {
+                    "autoAttribute": "Per Capita Income"
+                },
+                "Poverty Rate (x10)": {
+                    "autoAttribute": "Poverty Rate (x10)"
+                },
+                "Bachelors+ Share (x10)": {
+                    "autoAttribute": "Bachelors+ Share (x10)"
+                },
+                "No HS Diploma Share (x10)": {
+                    "autoAttribute": "No HS Diploma Share (x10)"
+                },
+                "median_home_value": {
+                    "autoAttribute": "median_home_value"
+                },
+                "median_gross_rent": {
+                    "autoAttribute": "median_gross_rent"
+                },
+                "vacancy_rate_x10": {
+                    "autoAttribute": "vacancy_rate_x10"
+                },
+                "renter_share_x10": {
+                    "autoAttribute": "renter_share_x10"
+                },
+                "drove_alone_pct_x10": {
+                    "autoAttribute": "drove_alone_pct_x10"
+                },
+                "transit_pct_x10": {
+                    "autoAttribute": "transit_pct_x10"
+                },
+                "work_from_home_pct_x10": {
+                    "autoAttribute": "work_from_home_pct_x10"
+                },
+                "white_nh_pct_x10": {
+                    "autoAttribute": "white_nh_pct_x10"
+                },
+                "black_nh_pct_x10": {
+                    "autoAttribute": "black_nh_pct_x10"
+                },
+                "asian_nh_pct_x10": {
+                    "autoAttribute": "asian_nh_pct_x10"
+                },
+                "hispanic_pct_x10": {
+                    "autoAttribute": "hispanic_pct_x10"
+                },
+                "age65plus_pct_x10": {
+                    "autoAttribute": "age65plus_pct_x10"
+                },
+                "under18_pct_x10": {
+                    "autoAttribute": "under18_pct_x10"
+                },
+                "Broadband Share (x10)": {
+                    "autoAttribute": "Broadband Share (x10)"
+                },
+                "Uninsured Share (x10)": {
+                    "autoAttribute": "Uninsured Share (x10)"
+                },
+                "gini_x1000": {
+                    "autoAttribute": "gini_x1000"
+                }
+            }
+        },
+        {
+            "tableFileName": "Crash.xtable",
+            "uncompress": false,
+            "objectName": "Crash",
+            "dataLoadMethod": "LOAD_VIA_MAPPED_BYTE_BUFFERS",
+            "sessionAttributes": {
+                "fips": {},
+                "crash_id": {},
+                "Crash Year": {
+                    "autoAttribute": "Crash Year"
+                },
+                "Geography Basis": {
+                    "autoAttribute": "Geography Basis"
+                },
+                "Crash Date": {
+                    "timeAttributes": [
+                        {
+                            "name": "Crash Date",
+                            "from": "1900-01",
+                            "to": "2100-12",
+                            "timeZone": "UTC",
+                            "levels": [
+                                "DECADE",
+                                "YEAR",
+                                "MONTH",
+                                "DAY"
+                            ]
+                        }
+                    ]
+                },
+                "Crash Hour": {
+                    "autoAttribute": "Crash Hour"
+                },
+                "Crash Minute": {
+                    "autoAttribute": "Crash Minute"
+                },
+                "Weekday": {
+                    "autoAttribute": "Weekday"
+                },
+                "Fatalities in Crash": {
+                    "autoAttribute": "Fatalities in Crash"
+                },
+                "Vehicles in Crash": {
+                    "autoAttribute": "Vehicles in Crash"
+                },
+                "Persons in Crash": {
+                    "autoAttribute": "Persons in Crash"
+                },
+                "Pedestrians in Crash": {
+                    "autoAttribute": "Pedestrians in Crash"
+                },
+                "Rural / Urban": {
+                    "autoAttribute": "Rural / Urban"
+                },
+                "Road Function": {
+                    "autoAttribute": "Road Function"
+                },
+                "Manner of Collision": {
+                    "autoAttribute": "Manner of Collision"
+                },
+                "First Harmful Event": {
+                    "autoAttribute": "First Harmful Event"
+                },
+                "Light Condition": {
+                    "autoAttribute": "Light Condition"
+                },
+                "Weather": {
+                    "autoAttribute": "Weather"
+                },
+                "Work Zone": {
+                    "autoAttribute": "Work Zone"
+                },
+                "Intersection Type": {
+                    "autoAttribute": "Intersection Type"
+                },
+                "Relation to Road": {
+                    "autoAttribute": "Relation to Road"
+                },
+                "Crash Latitude (x10000)": {
+                    "autoAttribute": "Crash Latitude (x10000)"
+                },
+                "Crash Longitude (x10000)": {
+                    "autoAttribute": "Crash Longitude (x10000)"
+                },
+                "EMS Notified (min after crash)": {
+                    "autoAttribute": "EMS Notified (min after crash)"
+                },
+                "EMS Arrival (min after crash)": {
+                    "autoAttribute": "EMS Arrival (min after crash)"
+                },
+                "EMS at Hospital (min after crash)": {
+                    "autoAttribute": "EMS at Hospital (min after crash)"
+                }
+            },
+            "children": [
+                {
+                    "tableFileName": "Vehicle.xtable",
+                    "uncompress": false,
+                    "objectName": "Vehicle",
+                    "dataLoadMethod": "LOAD_VIA_MAPPED_BYTE_BUFFERS",
+                    "sessionAttributes": {
+                        "fips": {},
+                        "crash_id": {},
+                        "veh_no": {},
+                        "Vehicle Record": {
+                            "autoAttribute": "Vehicle Record"
+                        },
+                        "Body Type": {
+                            "autoAttribute": "Body Type"
+                        },
+                        "Model Year": {
+                            "autoAttribute": "Model Year"
+                        },
+                        "Travel Speed (mph)": {
+                            "autoAttribute": "Travel Speed (mph)"
+                        },
+                        "Speed Limit (mph)": {
+                            "autoAttribute": "Speed Limit (mph)"
+                        },
+                        "Deaths in Vehicle": {
+                            "autoAttribute": "Deaths in Vehicle"
+                        },
+                        "Speeding Related": {
+                            "autoAttribute": "Speeding Related"
+                        },
+                        "Hit and Run": {
+                            "autoAttribute": "Hit and Run"
+                        },
+                        "Rollover Status": {
+                            "autoAttribute": "Rollover Status"
+                        },
+                        "Fire / Explosion": {
+                            "autoAttribute": "Fire / Explosion"
+                        }
+                    },
+                    "children": [
+                        {
+                            "tableFileName": "Person.xtable",
+                            "uncompress": false,
+                            "objectName": "Person",
+                            "dataLoadMethod": "LOAD_VIA_MAPPED_BYTE_BUFFERS",
+                            "sessionAttributes": {
+                                "fips": {},
+                                "crash_id": {},
+                                "veh_no": {},
+                                "per_no": {},
+                                "Age": {
+                                    "autoAttribute": "Age"
+                                },
+                                "Sex": {
+                                    "autoAttribute": "Sex"
+                                },
+                                "Person Type": {
+                                    "autoAttribute": "Person Type"
+                                },
+                                "Injury Severity": {
+                                    "autoAttribute": "Injury Severity"
+                                },
+                                "Fatal": {
+                                    "autoAttribute": "Fatal"
+                                },
+                                "Seat Position": {
+                                    "autoAttribute": "Seat Position"
+                                },
+                                "Restraint Use": {
+                                    "autoAttribute": "Restraint Use"
+                                },
+                                "BAC (x1000)": {
+                                    "autoAttribute": "BAC (x1000)"
+                                },
+                                "Drinking": {
+                                    "autoAttribute": "Drinking"
+                                },
+                                "Drugs": {
+                                    "autoAttribute": "Drugs"
+                                },
+                                "Ejection": {
+                                    "autoAttribute": "Ejection"
+                                },
+                                "Hours to Death": {
+                                    "autoAttribute": "Hours to Death"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tableFileName": "Hospital.xtable",
+            "uncompress": false,
+            "objectName": "Hospital",
+            "dataLoadMethod": "LOAD_VIA_MAPPED_BYTE_BUFFERS",
+            "sessionAttributes": {
+                "fips": {},
+                "Geography Basis": {
+                    "autoAttribute": "Geography Basis"
+                },
+                "hospital_id": {},
+                "CMS Certification Number": {
+                    "autoAttribute": "CMS Certification Number"
+                },
+                "Hospital Name": {
+                    "autoAttribute": "Hospital Name"
+                },
+                "Hospital City": {
+                    "autoAttribute": "Hospital City"
+                },
+                "Hospital ZIP": {
+                    "autoAttribute": "Hospital ZIP"
+                },
+                "Hospital Subtype": {
+                    "autoAttribute": "Hospital Subtype"
+                },
+                "Ownership": {
+                    "autoAttribute": "Ownership"
+                },
+                "Beds": {
+                    "autoAttribute": "Beds"
+                },
+                "Ownership Changes": {
+                    "autoAttribute": "Ownership Changes"
+                },
+                "Certification Date": {
+                    "timeAttributes": [
+                        {
+                            "name": "Certification Date",
+                            "from": "1900-01",
+                            "to": "2100-12",
+                            "timeZone": "UTC",
+                            "levels": [
+                                "DECADE",
+                                "YEAR",
+                                "MONTH",
+                                "DAY"
+                            ]
+                        }
+                    ]
+                },
+                "Termination Date": {
+                    "timeAttributes": [
+                        {
+                            "name": "Termination Date",
+                            "from": "1900-01",
+                            "to": "2100-12",
+                            "timeZone": "UTC",
+                            "levels": [
+                                "DECADE",
+                                "YEAR",
+                                "MONTH",
+                                "DAY"
+                            ]
+                        }
+                    ]
+                },
+                "Hospital Status": {
+                    "autoAttribute": "Hospital Status"
+                },
+                "Termination Reason": {
+                    "autoAttribute": "Termination Reason"
+                },
+                "Termination Year": {
+                    "autoAttribute": "Termination Year"
+                },
+                "Termination Class": {
+                    "autoAttribute": "Termination Class"
+                }
+            }
+        }
+    ],
+    "script": [
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "County",
+            "dimension": "Rural-Urban Continuum Code 2023",
+            "attribute": "RUCC code",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                ]
+            ]
+        },
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "Crash",
+            "dimension": "Crash Year",
+            "attribute": "Year bin",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                ]
+            ]
+        },
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "Person",
+            "dimension": "BAC (x1000)",
+            "attribute": "BAC band",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    -1,
+                    79,
+                    1000
+                ]
+            ]
+        },
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "Person",
+            "dimension": "Hours to Death",
+            "attribute": "Death timing",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    -1,
+                    1,
+                    10000
+                ]
+            ]
+        },
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "Crash",
+            "dimension": "EMS Arrival (min after crash)",
+            "attribute": "EMS band",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    -1,
+                    30,
+                    100000
+                ]
+            ]
+        },
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "Hospital",
+            "dimension": "Termination Year",
+            "attribute": "Termination window",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    2009,
+                    2025
+                ]
+            ]
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "Crash",
+                "type": "SUM",
+                "dimension": "Fatalities in Crash"
+            },
+            "dimension": "Deaths 2015-2024",
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "Crash",
+                "type": "COUNT"
+            },
+            "dimension": "Fatal crashes",
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "Crash",
+                "type": "COUNT"
+            },
+            "dimension": "Interstate crashes",
+            "selections": [
+                {
+                    "attribute": {
+                        "object": "Crash",
+                        "dimension": "Road Function",
+                        "attribute": "Road Function"
+                    },
+                    "selectedStates": [
+                        "Interstate"
+                    ]
+                }
+            ],
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "Hospital",
+                "type": "COUNT"
+            },
+            "dimension": "Active hospitals",
+            "selections": [
+                {
+                    "attribute": {
+                        "object": "Hospital",
+                        "dimension": "Hospital Status",
+                        "attribute": "Hospital Status"
+                    },
+                    "selectedStates": [
+                        "Active"
+                    ]
+                }
+            ],
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "DemographyYear",
+                "type": "AVG",
+                "dimension": "Poverty Rate (x10)"
+            },
+            "dimension": "ACS poverty rate x10",
+            "selections": [
+                {
+                    "attribute": {
+                        "object": "DemographyYear",
+                        "dimension": "ACS 5-Year Period",
+                        "attribute": "ACS 5-Year Period"
+                    },
+                    "selectedStates": [
+                        "2020-2024"
+                    ]
+                }
+            ],
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "DemographyYear",
+                "type": "AVG",
+                "dimension": "Median Household Income"
+            },
+            "dimension": "ACS median household income",
+            "selections": [
+                {
+                    "attribute": {
+                        "object": "DemographyYear",
+                        "dimension": "ACS 5-Year Period",
+                        "attribute": "ACS 5-Year Period"
+                    },
+                    "selectedStates": [
+                        "2020-2024"
+                    ]
+                }
+            ],
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "DemographyYear",
+                "type": "AVG",
+                "dimension": "age65plus_pct_x10"
+            },
+            "dimension": "ACS age 65+ share x10",
+            "selections": [
+                {
+                    "attribute": {
+                        "object": "DemographyYear",
+                        "dimension": "ACS 5-Year Period",
+                        "attribute": "ACS 5-Year Period"
+                    },
+                    "selectedStates": [
+                        "2020-2024"
+                    ]
+                }
+            ],
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addAggregationDimension",
+            "targetObject": "County",
+            "aggregation": {
+                "object": "DemographyYear",
+                "type": "AVG",
+                "dimension": "Bachelors+ Share (x10)"
+            },
+            "dimension": "ACS bachelors+ share x10",
+            "selections": [
+                {
+                    "attribute": {
+                        "object": "DemographyYear",
+                        "dimension": "ACS 5-Year Period",
+                        "attribute": "ACS 5-Year Period"
+                    },
+                    "selectedStates": [
+                        "2020-2024"
+                    ]
+                }
+            ],
+            "addDefaultAttribute": true
+        },
+        {
+            "method": "addNumberRangesAttribute",
+            "object": "County",
+            "dimension": "Active hospitals",
+            "attribute": "Hospital band",
+            "upperBinBoundaryIncluded": true,
+            "creationMode": "IRREGULAR",
+            "endpointRepresentation": "BINARY",
+            "intervalNameScheme": "HALFOPEN_INTERVALS",
+            "binBoundaries": [
+                [
+                    -1,
+                    0,
+                    100000
+                ]
+            ]
+        }
+    ]
+}

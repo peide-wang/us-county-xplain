@@ -1,0 +1,20 @@
+old_fips,old_name,new_fips,new_name,share_of_old,share_of_new
+09001,Fairfield,09190,Western Connecticut,0.7289,0.8543
+09001,Fairfield,09120,Greater Bridgeport,0.2223,1.0
+09001,Fairfield,09140,Naugatuck Valley,0.0488,0.0756
+09003,Hartford,09110,Capitol,0.8776,0.6297
+09003,Hartford,09160,Northwest Hills,0.0866,0.0805
+09003,Hartford,09140,Naugatuck Valley,0.0357,0.0636
+09005,Litchfield,09160,Northwest Hills,0.7867,0.9195
+09005,Litchfield,09140,Naugatuck Valley,0.1274,0.2854
+09005,Litchfield,09190,Western Connecticut,0.0859,0.1457
+09007,Middlesex,09130,Lower Connecticut River Valley,1.0,0.8661
+09009,New Haven,09170,South Central Connecticut,0.6089,1.0
+09009,New Haven,09140,Naugatuck Valley,0.3911,0.5753
+09011,New London,09180,Southeastern Connecticut,0.8577,0.9558
+09011,New London,09130,Lower Connecticut River Valley,0.0854,0.1339
+09011,New London,09150,Northeastern Connecticut,0.0569,0.0705
+09013,Tolland,09110,Capitol,0.9285,0.3702
+09013,Tolland,09150,Northeastern Connecticut,0.0715,0.0529
+09015,Windham,09150,Northeastern Connecticut,0.947,0.8766
+09015,Windham,09180,Southeastern Connecticut,0.053,0.0442
