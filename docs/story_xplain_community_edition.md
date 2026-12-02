@@ -1,6 +1,15 @@
-# Are rural roads deadlier? Ten years of fatal crashes, few clicks and lines of code with Xplain Data Community Edition
+# Are rural roads deadlier? Ten years of US crash data, a few clicks and a few lines of code
 
-> **About this post.** The data, the numbers, the charts and the mistakes are real and can be reproduced from the scripts in this project. The screenshots come from Xplain Data ObjectAnalytics Community Edition . 
+> **About this post.** The data, the numbers, the charts and the mistakes are real and can be reproduced from the scripts in the [GitHub repository](https://github.com/peide-wang/us-county-xplain). The analysis runs in Xplain Data ObjectAnalytics, and the screenshots come from its user interface, ObjectExplorer, running on my own computer with a development build of the server, so the screens may differ slightly from a fresh Community Edition install.
+
+## The short answer
+
+Yes. Per resident, the road kills about twice as many people in nonmetro counties as in metro counties: 21.0 against 10.3 deaths per 100,000 residents a year, 2015 to 2024.
+
+- It is not a few states. The rural rate is higher in 47 of 48 states.
+- Poverty, income, age and education explain part of it. Adjusted for them, the most rural counties still have 1.5 times the metro death rate.
+- It is not more drinking (alcohol in 15.0% of metro deaths, 15.3% of nonmetro deaths). Rollovers are more common in rural crashes (12.8% against 5.8%), and EMS takes longer to arrive (median 14 minutes against 8).
+- The rates are per resident, not per mile driven, and the data covers fatal crashes only.
 
 ## Why I started, and what I wanted to know
 
@@ -14,8 +23,6 @@ Before I opened any data I wrote down what I wanted to know:
 4. Who dies, and how? Is it drinking, speeding and unbelted drivers, or something else?
 5. Does help take longer to arrive in the countryside, and do hospitals matter?
 6. Where is it worst, and can I trust the number enough to put it in a story?
-
-
 
 ## Getting the data
 
@@ -83,21 +90,21 @@ A few things cost me time, so here they are in one place:
 - **CMS** changes the file name every quarter, which is why the catalogue lookup is worth the trouble. A termination date is not always a closure. Code `01` means "merger or closure", and 226 hospitals ended on a single day in 2023, the end of the COVID-19 emergency.
 - **Connecticut** replaced its eight counties with nine planning regions in 2022. The county list and the maps use the new regions, but FARS and CMS still use the old counties. I built a crosswalk from the 2023 and 2021 boundary files, placed crashes by their GPS point, and placed hospitals by the centroid of their ZIP code. Two counties were also renamed (Shannon County, SD became Oglala Lakota, and Wade Hampton, AK became Kusilvak), and the old codes need mapping.
 
-The full steps, with the scripts and every link, are in `docs/getting_the_data.md`.
+The full steps, with the scripts and every link, are in [`docs/getting_the_data.md`](https://github.com/peide-wang/us-county-xplain/blob/main/docs/getting_the_data.md) in the [GitHub repository](https://github.com/peide-wang/us-county-xplain).
 
 After cleaning I had 358,414 fatal crashes, 631,444 vehicles and 882,214 people, and 389,141 deaths, across 3,144 counties.
 
-## How I ended up with Xplain
+## How I ended up with Xplain Data
 
-I did not go looking for a new tool. I was looking for a way to ask questions across crash, vehicle and person without writing five joins per question. A search for that led me to a page called "Try Causal AI for Free", the Xplain Data Community Edition. The examples were about healthcare, disease progression and kidney failure, so I doubted it would suit roads. There was an online demo with synthetic patients, so I tried that first, with no install, and watched one of the walkthrough videos. Then I decided to try my own data.
+I wanted to ask questions across crash, vehicle and person without writing five joins per question, and Xplain Data ObjectAnalytics keeps those objects in one tree. I also wanted to see how far the free Community Edition goes on a real public dataset, so I built this story the way a newcomer could, from open data to a first answer. The Xplain Data ["Try Causal AI for Free"](https://xplain-data.de/getting-started/) page offers it. Its examples are about healthcare, disease progression and kidney failure, and there is an online demo with synthetic patients, so it was not obvious that roads would fit. They do.
 
-![The Xplain launcher](story_images/screens/xoe_launcher.jpg)
+![The Xplain Data launcher](story_images/screens/xoe_launcher.png)
 
-The free edition runs on your own machine. Per the vendor's pricing page it allows up to 30 million records and one user, and the license renews every six months. My data fit easily: about 1.9 million rows for the road story, about 8 million for everything I had loaded. To install it you register on the license service, put the license file into an `xdata` folder in your home directory and run the installer from the community forum **[verify: installer versions, memory needs, ports and start-up steps; follow the docs' Installation page]**.
+The free edition runs on your own machine. According to the Xplain Data pricing page it allows up to 30 million records and one user, and the license renews every six months. My data fit easily: about 1.9 million rows for the road story, about 8 million for everything I had loaded. To install it you register on the license service, put the license file into an `xdata` folder in your home directory and run the installer from the community forum. The [Getting started page](https://xplain-data.de/getting-started/) and the Installation chapter of the [documentation](https://docs.xplain-data.de/) have the current versions, memory needs and start-up steps.
 
 ## One tree instead of five tables
 
-Xplain describes data as an **object tree**. Mine looked like this.
+Xplain Data describes data as an **object tree**. Mine looked like this.
 
 ![County at the root, with Crash, Vehicle and Person below it](story_images/tree_diagram.png)
 
@@ -150,15 +157,15 @@ xplain-csv-import --config config/xplain_import.yaml --dry-run | grep -E "^\s+\[
 
 Then I opened ObjectExplorer. The tree was there, with the county's attributes and every child object.
 
-![The object tree in ObjectExplorer](story_images/screens/xoe_tree_county.jpg)
+![The object tree in ObjectExplorer](story_images/screens/xoe_tree_county.png)
 
 Expanding Crash showed the attributes I had imported (fatalities, rural or urban, the time EMS arrived) and its child, Vehicle.
 
-![The Crash branch of the object tree](story_images/screens/xoe_tree_crash.jpg)
+![The Crash branch of the object tree](story_images/screens/xoe_tree_crash.png)
 
 ## The first question
 
-The Python package, `xplain` (the vendor calls it XplainPy), talks to the same server. My first query asked for deaths and residents, grouped by whether a county is metro or not.
+The Python package, `xplain` (called XplainPy), talks to the same server. My first query asked for deaths and residents, grouped by whether a county is metro or not.
 
 ```python
 # Step 3: the first question. Deaths come from Crash, residents from County, and both are grouped by a County attribute.
@@ -182,7 +189,7 @@ Nonmetro counties hold 13.8% of the residents and 24.8% of the deaths. Per perso
 
 ## The aha: a question about people, grouped by a county
 
-I wanted to know who dies. That is a question about **people**, three levels below the county, and I wanted it split by a county attribute. In a spreadsheet or SQL this is two joins, and I would have to check that I had not multiplied rows. In Xplain I selected the fatal people, grouped them by type and by the county attribute, and that was the whole query.
+I wanted to know who dies. That is a question about **people**, three levels below the county, and I wanted it split by a county attribute. In a spreadsheet or SQL this is two joins, and I would have to check that I had not multiplied rows. In Xplain Data I selected the fatal people, grouped them by type and by the county attribute, and that was the whole query.
 
 ```python
 # Step 4, the aha: a question about PEOPLE (grandchildren), grouped by a COUNTY attribute (the root). No join written anywhere.
@@ -214,10 +221,6 @@ nonmetro     8.8
 ```
 
 In metro counties 23.0% of the dead were pedestrians or cyclists. In nonmetro counties it was 8.8%. In the countryside most of the dead were in a vehicle. In the cities nearly a quarter were on foot or on a bike.
-
-The interface says the same thing in its own words. The tooltip on Person tells you to drag it into a parent object to add an aggregation.
-
-![The tooltip on the Person object](story_images/screens/xoe_tooltip_person.png)
 
 That is the second half of the trick. Hospitals sit beside the crashes, so I could not group crashes by them directly. I lifted a count of active hospitals up onto the county, and from then on it was just another county attribute.
 
@@ -255,7 +258,7 @@ The first call loads the story's own startup into the session I am looking at. T
 
 After a reload, the tree shows the smaller tree, with the lifted dimensions already under County and an empty canvas.
 
-![ObjectExplorer after Python loaded the road_safety startup: the object tree with the lifted dimensions, and an empty canvas](story_images/screens/live_0_before.jpg)
+![ObjectExplorer after Python loaded the road_safety startup: the object tree with the lifted dimensions, and an empty canvas](story_images/screens/live_0_before.png)
 
 Then the script opens my questions as **dynamic requests**, the same kind of request ObjectExplorer uses for its own windows.
 
@@ -286,11 +289,11 @@ opened: Who dies, by county type
 opened: Rollovers by county type
 ```
 
-After a reload the four windows were on the canvas. I collapsed the object tree, widened the browser to 1440 by 900 and placed the windows side by side so none covers another. Each window with two grouping dimensions has a column for the total, one for metro, one for nonmetro and one for an empty "null" group, so I scrolled those two sideways to show metro next to nonmetro. ObjectExplorer prints numbers in the European format, so 389.141 means 389,141.
+After a reload the four windows were on the canvas. I collapsed the object tree and placed the windows side by side so none covers another. Each window with two grouping dimensions has a column for the total, one for metro, one for nonmetro and one for an empty "null" group, so I scrolled the two outer windows sideways to bring the nonmetro columns into view. ObjectExplorer prints numbers in the European format, so 389.141 means 389,141.
 
-![The four windows Python opened: who dies by county type, deaths and residents by county type, by rural-urban code, and rollovers by county type](story_images/screens/live_1_windows.jpg)
+![The four windows Python opened: who dies by county type, deaths and residents by county type, by rural-urban code, and rollovers by county type](story_images/screens/live_1_windows.png)
 
-Every number is one I had computed in my scripts. The top right window gives the first answer: 292,810 deaths for 285.6 million metro residents, 96,331 for 45.8 million nonmetro residents. The window by rural-urban code uses the one-bin-per-code attribute from the startup, and its total, 389.141, is the same as the 389,141 deaths I counted outside Xplain.
+Every number is one I had computed in my scripts. The top right window gives the first answer: 292,810 deaths for 285.6 million metro residents, 96,331 for 45.8 million nonmetro residents. The window by rural-urban code uses the one-bin-per-code attribute from the startup, and its total, 389.141, is the same as the 389,141 deaths I counted outside Xplain Data.
 
 ![The window with deaths and residents by rural-urban code, and its total](story_images/screens/live_2_rucc_total.png)
 
@@ -306,9 +309,9 @@ selected: Crash / Rural / Urban = Rural
 
 In ObjectExplorer the filter icon lit up and every open window recomputed for rural crashes only. The total fell from 389.141 to 169.621, and drivers killed fell from 245.179 to 122.301.
 
-![The same windows after Python selected the rural crashes](story_images/screens/live_4_selection_rural.jpg)
+![The same windows after Python selected the rural crashes](story_images/screens/live_4_selection_rural.png)
 
-I checked the new totals against the data outside Xplain.
+I checked the new totals against the data outside Xplain Data.
 
 ```text
 deaths in crashes coded Rural: 169621 | all deaths: 389141
@@ -326,7 +329,7 @@ window("Nonmetro counties: deaths and residents by hospitals", [deaths, resident
 
 The hospital window groups counties by **Active hospitals**, the count the startup lifted from Hospital onto County. It is highlighted in the tree on the left.
 
-![The object tree with the lifted Active hospitals dimension, next to the EMS and hospital windows](story_images/screens/live_3_tree_active_hospitals.jpg)
+![The object tree with the lifted Active hospitals dimension, next to the EMS and hospital windows](story_images/screens/live_3_tree_active_hospitals.png)
 
 On average EMS took 21.4 minutes to reach rural crashes and 12.4 to reach urban ones, where a time was recorded. Averages are pulled up by a few very long waits, which is why the findings below use medians. In nonmetro counties without an active hospital (the `]-1,0]` row), 13,193 people died on the road for 4,978,654 residents. That is 26.5 per 100,000 a year, against 20.4 in nonmetro counties with a hospital.
 
@@ -334,7 +337,7 @@ Two details for anyone who tries this. Windows that Python opens appear after a 
 
 ## Maps from coordinates
 
-FARS records a latitude and longitude for almost every crash, 356,908 of 358,414. Getting them out of Xplain is one export. The dimensions I ask for are listed in two Python lists, `CRASH` and `COUNTY` (for example `Crash Latitude (x10000)`, `Rural / Urban`, `EMS Arrival`), `X` is my small helper module with the session settings, and the result is a pandas data frame.
+FARS records a latitude and longitude for almost every crash, 356,908 of 358,414. Getting them out of Xplain Data is one export. The dimensions I ask for are listed in two Python lists, `CRASH` and `COUNTY` (for example `Crash Latitude (x10000)`, `Rural / Urban`, `EMS Arrival`), `X` is my small helper module with the session settings, and the result is a pandas data frame.
 
 ```python
 with xplain.connect(X.PROFILE, startup=X.STARTUP) as s:
@@ -351,7 +354,7 @@ county export: 3,144 rows | deaths: 389,141
 wrote data/story/*.parquet
 ```
 
-Then geopandas and matplotlib take over. I load the county boundaries from the Census cartographic file, join the county table from Xplain onto them, and turn the crash points into a geographic layer.
+Then geopandas and matplotlib take over. I load the county boundaries from the Census cartographic file, join the county table from Xplain Data onto them, and turn the crash points into a geographic layer.
 
 ```python
 k = pd.read_parquet("data/story/county.parquet"); c = pd.read_parquet("data/story/crash_points.parquet").dropna(subset=["lat", "lon"])
@@ -438,7 +441,9 @@ Among counties with at least five recorded arrival times, those with no hospital
 
 ![Rural-to-metro ratio by state](story_images/chart_states.png)
 
-**Question 3. Poverty, age and income explain part of it, not all.** Rural counties differ in more than distance. Holding the state fixed, the most remote counties have 2.4 times the metro death rate. Add poverty, income, the share of people over 65 and education, and it falls to 1.5. It does not disappear.
+**Question 3. Poverty, income, age and education explain part of it, not all.** Rural counties differ in more than distance. Within the same state, the most remote counties have 2.4 times the death rate of metro counties. Adjusted for poverty, income, the share of people over 65 and education, they still have 1.5 times the metro rate. "Adjusted" means the comparison holds those four values constant, so what is left is not explained by them. The gap shrinks, but it does not disappear.
+
+Xplain Data did the preparation here, not the statistics. It lifted each county's deaths and the four Census values onto the county, and I exported one table with 3,144 rows. The adjustment itself is a weighted regression in Python (`statsmodels`) on the 2,823 counties with at least 5,000 residents and at least one death, with the state and the county type as the other terms.
 
 ![Rate ratio before and after controls](story_images/chart_controls.png)
 
@@ -452,7 +457,7 @@ Among counties with at least five recorded arrival times, those with no hospital
 
 ## What went wrong, and what I learned
 
-**1. New Year's Day moved to the wrong year.** Xplain stores dates in the server's time zone. When I grouped deaths by the date hierarchy, the 113 deaths of January 1, 2015 landed in "2014", and the 103 deaths of January 1, 2016 landed in 2015. So 2015 came out 10 short.
+**1. New Year's Day moved to the wrong year.** Xplain Data stores dates in the server's time zone. When I grouped deaths by the date hierarchy, the 113 deaths of January 1, 2015 landed in "2014", and the 103 deaths of January 1, 2016 landed in 2015. So 2015 came out 10 short.
 
 ```python
 # Step 6: a trap. Group the same deaths by the date hierarchy, then by the integer Crash Year.
@@ -483,13 +488,13 @@ integer Crash Year:
 
 The fix was to group on the integer crash year.
 
-**2. Default bins hide the story.** The rural-urban code is a number, so Xplain grouped it as 1, 2, 3 to 5 and 6 to 10. I added one bin per code to get the nine-step gradient.
+**2. Default bins hide the story.** The rural-urban code is a number, so Xplain Data grouped it as 1, 2, 3 to 5 and 6 to 10. I added one bin per code to get the nine-step gradient.
 
 **3. The same label, spelled three ways.** FARS changed its wording over the years. "None Used", "None Used / Not Applicable" and "None Used/Not Applicable" are one idea, and they were three states. I wrote the harmonizing rules down in the script.
 
 **4. My own bug.** The blood-alcohol column contained codes 995 to 999 for "not reported" and "not tested", and I had kept them as readings. It would have produced a false alcohol story. The labels shipped with the file gave it away, and I blanked those codes.
 
-**5. Reconcile with a second tool.** I ran the whole analysis twice, once in pandas and once inside Xplain. All 209 figures agreed. Xplain did not find anything pandas could not. What it gave me was a model of the data where the question about people and the question about counties were the same question.
+**5. Reconcile with a second tool.** I ran the whole analysis twice, once in pandas and once inside Xplain Data. All 209 figures agreed. Xplain Data did not find anything pandas could not. What it gave me was a model of the data where the question about people and the question about counties were the same question.
 
 ## The aha moments
 
@@ -521,4 +526,4 @@ What I would do next is add vehicle-miles and the crashes where everyone survive
 - US Census Bureau: 2020 county populations, American Community Survey 5-year 2024, 2023 cartographic county boundaries.
 - USDA Economic Research Service: Rural-Urban Continuum Codes 2023.
 - CMS: Provider of Services file, 2026 Q3.
-- Code and numbers: `scripts/xoe_road_safety.py`, `docs/story_road_safety_xoe.json`, `docs/xoe_vs_pandas.md`.
+- Code and numbers, all in the [GitHub repository](https://github.com/peide-wang/us-county-xplain): `scripts/xoe_road_safety.py`, `docs/story_road_safety_xoe.json`, `docs/xoe_vs_pandas.md`.

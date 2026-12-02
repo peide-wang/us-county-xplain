@@ -1,6 +1,6 @@
-# Rural road deaths: Xplain (XOE) vs pandas
+# Rural road deaths: Xplain Data ObjectAnalytics (XOE) vs pandas
 
-`scripts/xoe_road_safety.py --compare` computes every figure of the story page inside Xplain Object Explorer with the `xplain` Python package (0.0.45, fresh session from the saved `county_import` startup, profile `local`) and diffs it against the pandas reference `scripts/story_road_safety.py`.
+`scripts/xoe_road_safety.py --compare` computes every figure of the story page inside Xplain Data ObjectExplorer with the `xplain` Python package (0.0.45, fresh session from the saved `county_import` startup, profile `local`) and diffs it against the pandas reference `scripts/story_road_safety.py`.
 
 **Result: 209 figures compared, 209 identical** (same rounded digits, not just within tolerance). The controlled regression uses the same 2,823 counties with no missing controls.
 

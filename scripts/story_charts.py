@@ -63,8 +63,8 @@ for i, (k, lab, fm) in enumerate(panels):
 save(f, "chart_ems.png")
 
 # 5. controls
-C = R["regression"]; f = fig_(10, 4.8, "Poverty, age and income explain part of it, not all", f'Death rate of the most remote counties as a multiple of metro counties, {C["counties"]:,} counties with 5,000+ people')
-ax = f.add_axes([0.28, 0.12, 0.66, 0.62]); style(ax); y = [1, 0]; labels = ["Compared within\nthe same state", "Plus poverty, income,\nage 65+ and education"]; vals = [C["state_fe"]["most_rural"], C["state_fe_plus_controls"]["most_rural"]]
+C = R["regression"]; f = fig_(10, 4.8, "Poverty, income, age and education explain part of it, not all", f'Death rate of the most remote counties as a multiple of metro counties, {C["counties"]:,} counties with 5,000+ people')
+ax = f.add_axes([0.28, 0.12, 0.66, 0.62]); style(ax); y = [1, 0]; labels = ["Adjusted for\nthe state only", "Also adjusted for poverty,\nincome, age 65+, education"]; vals = [C["state_fe"]["most_rural"], C["state_fe_plus_controls"]["most_rural"]]
 ax.barh(y, vals, color=[RURAL, "#c96a2a"], height=0.5); ax.axvline(1, color=MUTED, ls=(0, (3, 3)), lw=1); ax.text(1.02, 1.42, "metro = 1", color=MUTED, fontsize=9)
 for yy, v in zip(y, vals): ax.text(v + 0.04, yy, f"{v:.2f}x", color=FG, va="center", fontsize=13, fontweight="bold")
 ax.set_yticks(y); ax.set_yticklabels(labels, color=FG, fontsize=10); ax.set_xlim(0, 3); ax.set_ylim(-0.5, 1.6)

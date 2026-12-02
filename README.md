@@ -94,7 +94,7 @@ XPLAIN_STARTUP_DIR=<xplain data folder>/config/startup uv run python scripts/bui
 
 ## Status and limits
 
-- Built and checked against a local Xplain development server. The startup file has not yet been tested on a fresh Community Edition install.
+- Built and checked against a local Xplain Data development server. The startup file has not yet been tested on a fresh Community Edition install.
 - The downloads for USDA, Census files, CMS and NOAA climate are not scripted yet.
 - Rates are per resident, not per mile driven, and FARS covers only fatal crashes. County comparisons show associations, not causes.
 
